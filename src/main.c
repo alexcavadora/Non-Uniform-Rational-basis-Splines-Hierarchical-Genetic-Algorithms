@@ -60,13 +60,10 @@ int main(int argc, char **argv)
     char gendir[256]; snprintf(gendir, sizeof(gendir), "%s/generations", basedir);
     ensure_dir(gendir);
 
-    /* optional: let GA know snapshot base and interval (requires tiny hook in ga.c/ga.h) */
-    /* ga_configure_snapshots(const char* base_dir, int interval, int gens_override, int pop_override); */
     ga_configure_snapshots(basedir, 100, gens, pop);
 
     Individual best = run_hga_curve(data);
 
-    /* final save using io.c */
     RunCtx ctx;
     ctx.params = compute_parameters(data);
     ctx.cand   = (double*)malloc(MAX_INTERIOR_CAND*sizeof(double));
@@ -87,7 +84,7 @@ int main(int argc, char **argv)
     snprintf(out_dat, sizeof(out_dat), "%s/%s_results.dat", basedir, cname);
     snprintf(out_png, sizeof(out_png), "%s/%s_results.png", basedir, cname);
     save_results(&ctx, &best, data, out_dat);
-    plot_results(out_dat, out_png);
+    plot_results_equal(ctx.x_min, ctx.x_max, ctx.y_min, ctx.y_max, out_dat, out_png);
     printf("Final: %s\nFinal: %s\n", out_dat, out_png);
 
     free(best.mask); free(best.ctrl);

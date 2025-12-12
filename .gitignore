@@ -1,5 +1,5 @@
 hga_nurbs
-
+results/*/generations/*
 # Prerequisites
 *.d
 
@@ -55,3 +55,4 @@ dkms.conf
 
 # debug information files
 *.dwo
+/results/arch/generations

@@ -31,4 +31,6 @@ if [[ ! -x "$BIN" ]]; then
 fi
 
 printf "%s\n" "${CURVES[@]}" | xargs -n1 -P"$(nproc)" -I{} bash -c '"$0" --curve "{}" --points "$1" --noise "$2" --gens "$3" --pop "$4"' "$BIN" "$POINTS" "$NOISE" "$GENS" "$POP"
+./make_gifs.sh
+
 echo "All curves done."

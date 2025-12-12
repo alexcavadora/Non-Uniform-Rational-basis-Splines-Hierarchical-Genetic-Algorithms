@@ -137,7 +137,7 @@ Individual run_hga_curve(const DataPoints *data){
             snprintf(dat, sizeof(dat), "%s/%05d_results.dat", gen_dir, gen);
             snprintf(png, sizeof(png), "%s/%05d_results.png", gen_dir, gen);
             save_results(&ctx, &pop.ind[0], data, dat);
-            plot_results(dat, png);
+            plot_results_equal(ctx.x_min, ctx.x_max, ctx.y_min, ctx.y_max, dat, png);
         }
 
         for (int i=0;i<ELITE_SIZE;i++) copy_ind(&pop.ind[i], &next[i]);
